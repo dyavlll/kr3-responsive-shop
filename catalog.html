@@ -2,19 +2,23 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог актуальных моделей iPhone в магазине TeLIphone.">
   <title>Каталог iPhone — TeLIphone</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-logo" href="index.html"><span>Te</span><span class="site-logo__highlight">LI</span><span>phone</span><span class="site-logo__dot">.</span></a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Меню</button>
+      <nav id="navigation" class="site-nav" aria-label="Основная навигация">
         <a class="site-nav__link" href="index.html">Главная</a>
-        <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
-        <a class="site-nav__link" href="product.html">iPhone 18 Pro</a>
+        <a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a>
+        <a class="site-nav__link" href="product.html">Смартфон</a>
         <a class="site-nav__link" href="order.html">Заявка</a>
         <a class="site-nav__link" href="contacts.html">Контакты</a>
       </nav>
@@ -22,7 +26,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-intro">
       <div>
         <p class="eyebrow">Каталог TeLIphone</p>
@@ -34,29 +38,43 @@
 
     <div class="catalog-layout section" id="catalog-products">
       <aside class="catalog-sidebar">
-        <p class="eyebrow">Категория</p>
-        <h2>Модели</h2>
-        <nav class="category-list" aria-label="Категории каталога">
-          <a class="category-list__link category-list__link--active" href="#all">Все iPhone <span>03</span></a>
-          <a class="category-list__link" href="#pro">Pro-серия <span>02</span></a>
-          <a class="category-list__link" href="#series-17">Серия 17 <span>01</span></a>
-        </nav>
-        <div class="catalog-sidebar__note">
-          <p>Цены учебные. Итог зависит от памяти и комплектации.</p>
-        </div>
+        <details open>
+          <summary>Фильтры и сортировка</summary>
+          <form id="filters">
+            <label for="query">Поиск по модели</label>
+            <input id="query" type="search" placeholder="Например, Max">
+            <label for="series">Серия</label>
+            <select id="series">
+              <option value="">Все модели</option>
+              <option value="pro">Pro-серия</option>
+              <option value="17">Серия 17</option>
+            </select>
+            <label for="sort">Порядок</label>
+            <select id="sort">
+              <option value="0">По умолчанию</option>
+              <option value="1">Сначала дешевле</option>
+              <option value="-1">Сначала дороже</option>
+            </select>
+            <button type="reset" class="button button--outline">Сбросить</button>
+          </form>
+        </details>
       </aside>
 
       <section class="catalog-results" id="all" aria-label="Каталог моделей">
         <div class="catalog-results__heading">
-          <strong>Актуальная линейка</strong>
-          <span>3 модели</span>
+          <strong>Все модели</strong>
+          <span role="status">3 модели</span>
         </div>
 
+        <p id="empty" hidden>Нет совпадений. Измени запрос или сбрось фильтры.</p>
         <div class="product-list product-list--catalog">
-          <article class="product-card" id="pro">
+          <article class="product-card" data-price="149990" id="pro">
             <a class="product-card__image-area" href="product.html" aria-label="Подробнее об iPhone 18 Pro">
               <span class="product-card__badge">Новинка</span>
-              <img class="product-card__image" src="images/iphone-18-pro-colors-mockup-1.webp" alt="iPhone 18 Pro в трёх цветах">
+              <img class="product-card__image" src="images/pro-640.webp"
+              srcset="images/pro-360.webp 360w, images/pro-640.webp 640w, images/pro-1200.webp 1200w"
+              sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 94vw" width="1200" height="800" loading="lazy"
+              alt="iPhone 18 Pro в голубом, бордовом и чёрном цветах">
             </a>
             <div class="product-card__content">
               <p class="product-card__category">Pro-серия · 6,3″</p>
@@ -69,34 +87,40 @@
             </div>
           </article>
 
-          <article class="product-card">
-            <a class="product-card__image-area" href="product.html" aria-label="Подробнее об iPhone 18 Pro Max">
+          <article class="product-card" data-price="169990">
+            <a class="product-card__image-area" href="product-max.html" aria-label="Подробнее об iPhone 18 Pro Max">
               <span class="product-card__badge product-card__badge--light">Большой экран</span>
-              <img class="product-card__image" src="images/iphone18-check.jpg" alt="iPhone 18 Pro Max в четырёх цветах">
+              <img class="product-card__image" src="images/max-640.webp"
+              srcset="images/max-360.webp 360w, images/max-640.webp 640w, images/max-1920.webp 1920w"
+              sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 94vw" width="1920" height="960" loading="lazy"
+              alt="iPhone 18 Pro Max в четырёх цветах">
             </a>
             <div class="product-card__content">
               <p class="product-card__category">Pro-серия · 6,9″</p>
-              <h2 class="product-card__title"><a href="product.html">iPhone 18 Pro Max</a></h2>
+              <h2 class="product-card__title"><a href="product-max.html">iPhone 18 Pro Max</a></h2>
               <p class="product-card__description">Большой дисплей и увеличенное время работы.</p>
               <div class="product-card__bottom">
                 <span class="product-card__price">от 169 990 ₽<small>учебная цена</small></span>
-                <a class="button button--outline button--small" href="product.html">Подробнее</a>
+                <a class="button button--outline button--small" href="product-max.html">Подробнее</a>
               </div>
             </div>
           </article>
 
-          <article class="product-card" id="series-17">
-            <a class="product-card__image-area" href="product.html" aria-label="Подробнее об iPhone 17e">
+          <article class="product-card" data-price="89990" id="series-17">
+            <a class="product-card__image-area" href="product-17e.html" aria-label="Подробнее об iPhone 17e">
               <span class="product-card__badge product-card__badge--light">Сбалансированный</span>
-              <img class="product-card__image" src="images/dakwj1qpgc8hqm8kmc1c9apoin4vq8l0.jpeg" alt="iPhone 17e в чёрном, белом и розовом цветах">
+              <img class="product-card__image" src="images/17e-640.webp"
+              srcset="images/17e-360.webp 360w, images/17e-640.webp 640w, images/17e-800.webp 800w"
+              sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 94vw" width="800" height="800" loading="lazy"
+              alt="iPhone 17e в чёрном, белом и розовом цветах">
             </a>
             <div class="product-card__content">
               <p class="product-card__category">Серия 17 · 6,1″</p>
-              <h2 class="product-card__title"><a href="product.html">iPhone 17e</a></h2>
+              <h2 class="product-card__title"><a href="product-17e.html">iPhone 17e</a></h2>
               <p class="product-card__description">OLED-дисплей, чип A19 и камера 48 Мп.</p>
               <div class="product-card__bottom">
                 <span class="product-card__price">от 89 990 ₽<small>учебная цена</small></span>
-                <a class="button button--outline button--small" href="product.html">Подробнее</a>
+                <a class="button button--outline button--small" href="product-17e.html">Подробнее</a>
               </div>
             </div>
           </article>

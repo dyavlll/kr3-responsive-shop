@@ -2,27 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Оставьте демонстрационную заявку на iPhone в TeLIphone.">
   <title>Заявка — TeLIphone</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-logo" href="index.html"><span>Te</span><span class="site-logo__highlight">LI</span><span>phone</span><span class="site-logo__dot">.</span></a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Меню</button>
+      <nav id="navigation" class="site-nav" aria-label="Основная навигация">
         <a class="site-nav__link" href="index.html">Главная</a>
         <a class="site-nav__link" href="catalog.html">Каталог</a>
-        <a class="site-nav__link" href="product.html">iPhone 18 Pro</a>
-        <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
+        <a class="site-nav__link" href="product.html">Смартфон</a>
+        <a class="site-nav__link site-nav__link--active" aria-current="page" href="order.html">Заявка</a>
         <a class="site-nav__link" href="contacts.html">Контакты</a>
       </nav>
       <a class="button button--small site-header__button" href="contacts.html">Контакты</a>
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-intro">
       <div>
         <p class="eyebrow">Один шаг до выбора</p>
@@ -44,11 +48,11 @@
       </div>
 
       <!-- Браузер проверяет обязательные поля; серверной отправки у макета нет -->
-      <form class="order-form" action="order.html#request" method="get">
+      <form class="order-form" method="dialog">
         <div class="form-row">
           <div class="form-field">
             <label for="customer-name">Имя <span class="form-field__required">*</span></label>
-            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Например, Алексей" required>
+            <input id="customer-name" name="name" type="text" pattern=".*\S.*" autocomplete="name" placeholder="Например, Алексей" required>
           </div>
           <div class="form-field">
             <label for="customer-email">Электронная почта <span class="form-field__required">*</span></label>
@@ -59,7 +63,8 @@
         <div class="form-row">
           <div class="form-field">
             <label for="customer-phone">Телефон <span class="form-field__required">*</span></label>
-            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            <input id="customer-phone" name="phone" type="tel" pattern="\+?[0-9]{10,15}" aria-describedby="hint" autocomplete="tel" placeholder="+79991234567" required>
+            <small id="hint">10–15 цифр без пробелов, в начале допустим +</small>
           </div>
           <div class="form-field">
             <label for="customer-product">Интересующая модель</label>
@@ -82,8 +87,9 @@
           <span>Согласен на обработку данных для связи по заявке <b>*</b></span>
         </label>
 
-        <p class="order-form__note">Это учебная форма, данные не отправляются в магазин. Не вводи личные данные.</p>
+        <p class="order-form__note">* Обязательные поля. Это учебная форма, данные не отправляются в магазин. Не вводи личные данные.</p>
         <button class="button" type="submit">Проверить поля ↗</button>
+        <p role="status"></p>
       </form>
     </section>
   </main>

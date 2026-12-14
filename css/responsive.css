@@ -1,0 +1,59 @@
+/* Только на узком экране каждая строка таблицы становится карточкой.
+   Заголовки столбцов сохраняются для экранных дикторов. */
+@media (width < 640px) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .specification-table, tbody { display: block; }
+  caption { display: block; }
+  tbody tr { display: grid; gap: .45rem; padding: 1rem; border-radius: 1rem; margin-bottom: .8rem; }
+  tbody th { color: var(--accent); }
+  tbody td:last-child { color: var(--muted); font-size: .925rem; }
+}
+
+@media (min-width: 640px) {
+  main, .site-header__inner, .site-footer__top, .site-footer__bottom {
+    width: min(calc(100% - 64px), var(--width));
+  }
+  .form-row, .product-list, .site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section-heading--row, .callout, .catalog-prompt, .page-intro {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .hero__title { font-size: 4.5rem; }
+  .hero__title br:first-child { display: none; }
+  .advantage-list { grid-template-columns: repeat(3, 1fr); }
+  .order-form { padding: 2rem; }
+  th, td { padding: 1rem; border-bottom: 1px solid var(--line); }
+}
+
+@media (min-width: 960px) {
+  .menu { display: none; }
+  .site-header__inner { padding-block: 1.5rem; }
+  .site-header__button { display: inline-flex; }
+  .site-header__inner nav.site-nav {
+    display: flex;
+    flex-direction: row;
+    flex-basis: auto;
+    gap: clamp(.5rem, 1.8vw, 2rem);
+  }
+  .hero { grid-template-columns: 48% 52%; }
+  .hero__title { font-size: clamp(3.4rem, 5.5vw, 4.8rem); }
+  .hero__title br:first-child { display: initial; }
+  .hero__image { height: 100%; object-fit: cover; border-radius: 0 1.6rem 1.6rem 0; }
+  .product-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .catalog-layout { grid-template-columns: 250px 1fr; }
+  .product-list--catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-detail, .contacts-layout, .order-layout { gap: 4vw; }
+  .product-detail { grid-template-columns: 1.1fr 1fr; }
+  .contacts-layout, .order-layout { grid-template-columns: 2fr 3fr; }
+}
+@media (min-width: 1240px) {
+  .product-list--catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button, .round-link { transition: background-color .18s, color .18s; }
+}
+
