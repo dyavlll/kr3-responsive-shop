@@ -41,7 +41,7 @@
   .hero { grid-template-columns: 48% 52%; }
   .hero__title { font-size: clamp(3.4rem, 5.5vw, 4.8rem); }
   .hero__title br:first-child { display: initial; }
-  .hero__image { height: 100%; object-fit: cover; border-radius: 0 1.6rem 1.6rem 0; }
+  .hero__image { height: 100%; object-fit: contain; background: linear-gradient(90deg, #8fadd7 33.33%, #482d3b 33.33% 66.67%, #26282a 66.67%); border-radius: 0 1.6rem 1.6rem 0; }
   .product-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .catalog-layout { grid-template-columns: 250px 1fr; }
   .product-list--catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -56,4 +56,5 @@
   html { scroll-behavior: smooth; }
   .button, .round-link { transition: background-color .18s, color .18s; }
 }
+
 
